@@ -1,0 +1,50 @@
+{
+  "window": {
+    "width": 1000,
+    "height": 700,
+    "x": 100,
+    "y": 100,
+    "always_on_top": false
+  },
+  "search": {
+    "match_case": false,
+    "match_whole_word": false,
+    "match_path": false,
+    "default_search_type": "fuzzy"
+  },
+  "index": {
+    "auto_index_on_startup": true,
+    "incremental_update": true,
+    "update_interval_minutes": 30,
+    "exclude_drives": [],
+    "exclude_paths": [
+      "C:\\Windows",
+      "C:\\Program Files",
+      "C:\\Program Files (x86)",
+      "$Recycle.Bin",
+      "System Volume Information"
+    ],
+    "exclude_hidden": true,
+    "exclude_system": true,
+    "exclude_extensions": [
+      ".tmp",
+      ".temp",
+      ".log"
+    ]
+  },
+  "ui": {
+    "theme": "light",
+    "show_hidden_files": false,
+    "show_system_files": false,
+    "result_limit": 10000
+  },
+  "general": {
+    "auto_start": false,
+    "minimize_to_tray": true,
+    "show_notifications": true
+  },
+  "filter": {
+    "excluded_extensions": [],
+    "included_extensions": []
+  }
+}

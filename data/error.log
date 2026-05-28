@@ -1,0 +1,12 @@
+
+============================================================
+时间: 2026-05-28 16:32:16
+Traceback (most recent call last):
+  File "D:\llm code\everything\ui\main_window.py", line 323, in _on_search_result
+    self._update_result_list()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\llm code\everything\ui\main_window.py", line 358, in _update_result_list
+    item.setIcon(0, self.style().standardIcon(QStyle.SP_FileIcon))
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+============================================================
