@@ -1,0 +1,73 @@
+
+============================================================
+时间: 2026-05-28 15:43:05
+Traceback (most recent call last):
+  File "D:\llm code\everything\main.py", line 53, in main
+    window.show()
+    ~~~~~~~~~~~^^
+  File "D:\llm code\everything\ui\main_window.py", line 475, in eventFilter
+    if obj == self.result_tree and event.type() == event.KeyPress:
+                                   ~~~~~~~~~~^^
+  File "D:\llm code\everything\ui\main_window.py", line 475, in eventFilter
+    if obj == self.result_tree and event.type() == event.KeyPress:
+                                   ~~~~~~~~~~^^
+  File "D:\llm code\everything\ui\main_window.py", line 475, in eventFilter
+    if obj == self.result_tree and event.type() == event.KeyPress:
+                                   ~~~~~~~~~~^^
+  [Previous line repeated 5 more times]
+AttributeError: Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): 'PySide6.QtCore.QEvent' object has no attribute 'KeyPress'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\llm code\everything\ui\main_window.py", line 401, in _on_refresh_index
+    self.lbl_status.setText("开始索引...")
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "D:\llm code\everything\ui\main_window.py", line 475, in eventFilter
+    if obj == self.result_tree and event.type() == event.KeyPress:
+                                   ~~~~~~~~~~^^
+  File "D:\llm code\everything\ui\main_window.py", line 475, in eventFilter
+    if obj == self.result_tree and event.type() == event.KeyPress:
+                                   ~~~~~~~~~~^^
+  File "D:\llm code\everything\ui\main_window.py", line 475, in eventFilter
+    if obj == self.result_tree and event.type() == event.KeyPress:
+                                   ~~~~~~~~~~^^
+  [Previous line repeated 14 more times]
+AttributeError: Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): 'PySide6.QtCore.QEvent' object has no attribute 'KeyPress'
+============================================================
+
+============================================================
+时间: 2026-05-28 15:43:47
+Traceback (most recent call last):
+  File "D:\llm code\everything\main.py", line 53, in main
+    window.show()
+    ~~~~~~~~~~~^^
+  File "D:\llm code\everything\ui\main_window.py", line 475, in eventFilter
+    if obj == self.result_tree and event.type() == event.KeyPress:
+                                   ~~~~~~~~~~^^
+  File "D:\llm code\everything\ui\main_window.py", line 475, in eventFilter
+    if obj == self.result_tree and event.type() == event.KeyPress:
+                                   ~~~~~~~~~~^^
+  File "D:\llm code\everything\ui\main_window.py", line 475, in eventFilter
+    if obj == self.result_tree and event.type() == event.KeyPress:
+                                   ~~~~~~~~~~^^
+  [Previous line repeated 5 more times]
+AttributeError: Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): 'PySide6.QtCore.QEvent' object has no attribute 'KeyPress'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\llm code\everything\main.py", line 63, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "D:\llm code\everything\main.py", line 55, in main
+    QMessageBox.critical(None, "启动失败", f"程序启动失败:\n{str(e)}\n\n{traceback.format_exc()}")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\llm code\everything\ui\main_window.py", line 475, in eventFilter
+    if obj == self.result_tree and event.type() == event.KeyPress:
+                                   ~~~~~~~~~~^^
+  File "D:\llm code\everything\ui\main_window.py", line 475, in eventFilter
+    if obj == self.result_tree and event.type() == event.KeyPress:
+                                                   ^^^^^^^^^^^^^^
+AttributeError: Error calling Python override of QMainWindow::eventFilter(): Error calling Python override of QMainWindow::eventFilter(): 'PySide6.QtCore.QEvent' object has no attribute 'KeyPress'
+============================================================
