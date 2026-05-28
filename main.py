@@ -2,7 +2,7 @@ import sys
 import os
 import traceback
 from typing import Type
-from PySide6.QtWidgets import QApplication, QMessageBox
+from PySide6.QtWidgets import QApplication, QMessageBox, QStyle
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QIcon
 
@@ -31,16 +31,13 @@ def global_exception_handler(exc_type: Type[BaseException], exc_value: BaseExcep
 def main():
     sys.excepthook = global_exception_handler
     
-    QApplication.setAttribute(Qt.AA_EnableHighDpiScaling, True)
-    QApplication.setAttribute(Qt.AA_UseHighDpiPixmaps, True)
-    
     app = QApplication(sys.argv)
     app.setApplicationName("极速搜索")
     app.setApplicationDisplayName("极速搜索 - Everything")
     app.setOrganizationName("FastSearch")
     
     try:
-        app.setWindowIcon(app.style().standardIcon(QApplication.style().SP_FileDialogListView))
+        app.setWindowIcon(app.style().standardIcon(QStyle.SP_FileDialogListView))
     except:
         pass
     

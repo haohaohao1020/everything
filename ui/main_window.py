@@ -9,7 +9,7 @@ from PySide6.QtWidgets import (
     QTreeWidgetItem, QHeaderView, QComboBox, QToolButton, QMenu,
     QMessageBox, QCompleter, QSystemTrayIcon, QStyle, QAbstractItemView
 )
-from PySide6.QtCore import Qt, QTimer, QThread, Signal, QSize, QMimeData
+from PySide6.QtCore import Qt, QTimer, QThread, Signal, QSize, QMimeData, QEvent
 from PySide6.QtGui import QIcon, QKeySequence, QAction, QCursor, QFont, QBrush, QColor, QDrag
 
 from config.config_manager import ConfigManager
@@ -472,7 +472,7 @@ class MainWindow(QMainWindow):
             self.context_menu.exec(QCursor.pos())
 
     def eventFilter(self, obj, event):
-        if obj == self.result_tree and event.type() == event.KeyPress:
+        if obj == self.result_tree and event.type() == QEvent.Type.KeyPress:
             return self._handle_tree_key_press(event)
         return super().eventFilter(obj, event)
 
