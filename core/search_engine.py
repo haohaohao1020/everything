@@ -427,7 +427,32 @@ class SearchEngine:
                 options.search_type = SearchType.WILDCARD
                 keyword_parts.append(part)
             else:
-                keyword_parts.append(part)
+                lower_part = part.lower()
+                is_extension = False
+                
+                if lower_part.startswith(".") and len(lower_part) > 1 and len(lower_part) <= 10:
+                    if part[1:].isalnum():
+                        options.include_extensions.add(lower_part)
+                        is_extension = True
+                
+                if not is_extension and len(part) <= 8 and part.isalnum() and not any(c.isdigit() for c in part):
+                    test_ext = "." + lower_part
+                    common_extensions = {
+                        ".txt", ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx",
+                        ".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp", ".svg", ".ico",
+                        ".mp4", ".avi", ".mkv", ".mov", ".wmv", ".flv", ".webm", ".m4v",
+                        ".mp3", ".wav", ".flac", ".aac", ".ogg", ".wma", ".m4a",
+                        ".zip", ".rar", ".7z", ".tar", ".gz", ".bz2", ".xz", ".iso",
+                        ".exe", ".msi", ".bat", ".sh", ".py", ".js", ".ts", ".java",
+                        ".html", ".htm", ".css", ".json", ".xml", ".csv", ".md",
+                        ".dll", ".sys", ".ini", ".cfg", ".conf", ".log", ".tmp"
+                    }
+                    if test_ext in common_extensions:
+                        options.include_extensions.add(test_ext)
+                        is_extension = True
+                
+                if not is_extension:
+                    keyword_parts.append(part)
         
         keyword = " ".join(keyword_parts)
         return keyword, options

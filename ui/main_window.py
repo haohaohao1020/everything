@@ -69,7 +69,7 @@ class MainWindow(QMainWindow):
         self._current_results: List[FileEntry] = []
         self._search_timer = QTimer()
         self._search_timer.setSingleShot(True)
-        self._search_timer.setInterval(50)
+        self._search_timer.setInterval(150)
         self._search_timer.timeout.connect(self._perform_search)
         
         self._sort_column = 0
@@ -112,22 +112,22 @@ class MainWindow(QMainWindow):
         self.category_combo.setFixedWidth(100)
         
         self.btn_refresh = QToolButton()
-        self.btn_refresh.setIcon(self.style().standardIcon(QStyle.SP_BrowserReload))
+        self.btn_refresh.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_BrowserReload))
         self.btn_refresh.setText("刷新索引")
         self.btn_refresh.setToolButtonStyle(Qt.ToolButtonTextBesideIcon)
         
         self.btn_rebuild = QToolButton()
-        self.btn_rebuild.setIcon(self.style().standardIcon(QStyle.SP_DialogResetButton))
+        self.btn_rebuild.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_DialogResetButton))
         self.btn_rebuild.setText("重建索引")
         self.btn_rebuild.setToolButtonStyle(Qt.ToolButtonTextBesideIcon)
         
         self.btn_settings = QToolButton()
-        self.btn_settings.setIcon(self.style().standardIcon(QStyle.SP_FileDialogDetailedView))
+        self.btn_settings.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_FileDialogDetailedView))
         self.btn_settings.setText("设置")
         self.btn_settings.setToolButtonStyle(Qt.ToolButtonTextBesideIcon)
         
         self.btn_clear = QToolButton()
-        self.btn_clear.setIcon(self.style().standardIcon(QStyle.SP_LineEditClearButton))
+        self.btn_clear.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_LineEditClearButton))
         self.btn_clear.setText("清空")
         self.btn_clear.setToolButtonStyle(Qt.ToolButtonTextBesideIcon)
         
@@ -219,7 +219,7 @@ class MainWindow(QMainWindow):
 
     def _init_tray_icon(self):
         self.tray_icon = QSystemTrayIcon(self)
-        self.tray_icon.setIcon(self.style().standardIcon(QStyle.SP_FileDialogListView))
+        self.tray_icon.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_FileDialogListView))
         self.tray_icon.setToolTip("极速搜索")
         
         tray_menu = QMenu()
@@ -311,8 +311,9 @@ class MainWindow(QMainWindow):
         self.lbl_status.setText("搜索中...")
         
         if self._search_worker and self._search_worker.isRunning():
-            self._search_worker.terminate()
-            self._search_worker.wait()
+            self.search_engine.stop_search()
+            self._search_worker.requestInterruption()
+            self._search_worker.wait(100)
         
         self._search_worker = SearchWorker(self.search_engine, keyword, options)
         self._search_worker.search_complete.connect(self._on_search_result)
@@ -335,6 +336,7 @@ class MainWindow(QMainWindow):
             self.lbl_status.setText("就绪")
 
     def _update_result_list(self):
+        self.result_tree.setUpdatesEnabled(False)
         self.result_tree.clear()
         
         entries = sorted(
@@ -343,7 +345,14 @@ class MainWindow(QMainWindow):
             reverse=(self._sort_order == Qt.DescendingOrder)
         )
         
-        for entry in entries:
+        display_limit = min(2000, len(entries))
+        dir_icon = self.style().standardIcon(QStyle.StandardPixmap.SP_DirIcon)
+        file_icon = self.style().standardIcon(QStyle.StandardPixmap.SP_FileIcon)
+        folder_color = QBrush(QColor("#0066CC"))
+        
+        items = []
+        for i in range(display_limit):
+            entry = entries[i]
             item = QTreeWidgetItem()
             item.setText(0, entry.name)
             item.setText(1, entry.path)
@@ -353,16 +362,25 @@ class MainWindow(QMainWindow):
             item.setText(5, entry.extension)
             
             if entry.is_dir:
-                item.setIcon(0, self.style().standardIcon(QStyle.SP_DirIcon))
+                item.setIcon(0, dir_icon)
+                item.setForeground(0, folder_color)
             else:
-                item.setIcon(0, self.style().standardIcon(QStyle.SP_FileIcon))
+                item.setIcon(0, file_icon)
             
             item.setData(0, Qt.UserRole, entry)
-            
-            if entry.is_dir:
-                item.setForeground(0, QBrush(QColor("#0066CC")))
-            
-            self.result_tree.addTopLevelItem(item)
+            items.append(item)
+        
+        if items:
+            self.result_tree.addTopLevelItems(items)
+        
+        if display_limit < len(entries):
+            status_item = QTreeWidgetItem()
+            status_item.setText(0, f"... 还有 {len(entries) - display_limit} 条结果")
+            status_item.setFirstColumnSpanned(True)
+            status_item.setForeground(0, QBrush(QColor("#888888")))
+            self.result_tree.addTopLevelItem(status_item)
+        
+        self.result_tree.setUpdatesEnabled(True)
 
     def _get_sort_key(self, entry: FileEntry):
         if self._sort_column == 0:

@@ -37,7 +37,7 @@ def main():
     app.setOrganizationName("FastSearch")
     
     try:
-        app.setWindowIcon(app.style().standardIcon(QStyle.SP_FileDialogListView))
+        app.setWindowIcon(app.style().standardIcon(QStyle.StandardPixmap.SP_FileDialogListView))
     except:
         pass
     
